@@ -1,6 +1,6 @@
 # Deploy E-bank-Backend on Render (with Render MCP)
 
-Appwrite Sites hosts the Angular frontend only. The Spring Boot API runs on Render (JVM 21 + MySQL).
+Appwrite Sites hosts the Angular frontend only. The Spring Boot API runs on Render (JVM 21). **MySQL** runs on [Railway](RAILWAY-MYSQL.md) (`courteous-rejoicing`).
 
 **Workspace (MCP):** `Joker69-Studio` (`tea-d4i98igdl3ps73a7actg`)
 
@@ -13,8 +13,10 @@ Appwrite Sites hosts the Angular frontend only. The Spring Boot API runs on Rend
 | Dashboard | <https://dashboard.render.com/web/srv-dc2v98lg1s2s73ba78ng> |
 | Region | frankfurt |
 | Runtime | docker (`E-bank-Backend/Dockerfile`) |
+| Health check (Blueprint) | `/health` in `render.yaml` — set the same path in the [Dashboard](https://dashboard.render.com/web/srv-dc2v98lg1s2s73ba78ng) if the live service shows an empty path |
+| `APP_CORS_ORIGINS` (live) | `https://e-bank.appwrite.network` |
 
-First deploy will fail until you **push** the Dockerfile + env-aware config to `master`, then set real MySQL env vars and redeploy.
+First deploy will fail until you **push** the Dockerfile + env-aware config to `master`, then set real MySQL env vars (from Railway) and redeploy.
 
 ---
 
@@ -24,7 +26,8 @@ First deploy will fail until you **push** the Dockerfile + env-aware config to `
 | -------- | -------- |
 | Angular SPA | Appwrite Sites |
 | Spring Boot API | Render Web Service (Docker, JDK 21) |
-| MySQL | **External** — Render managed DB is Postgres only |
+| MySQL | **Railway** — [RAILWAY-MYSQL.md](RAILWAY-MYSQL.md) (`courteous-rejoicing`, TCP `sakura.proxy.rlwy.net:17416`) |
+| Appwrite Site (CORS) | `https://e-bank.appwrite.network` (project `6b05ef94002bb701cc77`, site `6b05f3b7002fce400a91`) |
 
 Do not use JDK 25 on the build image (Lombok breaks). The Dockerfile pins **Eclipse Temurin 21**.
 
@@ -34,8 +37,8 @@ Do not use JDK 25 on the build image (Lombok breaks). The Dockerfile pins **Ecli
 
 1. GitHub repo connected to Render: `https://github.com/thejokers69/E-Bank`
 2. Render MCP enabled in Cursor (`plugin-render-render` / Render account)
-3. A reachable MySQL instance (local tunnel is not enough — use Aiven free, Railway, DO Managed MySQL, etc.)
-4. Your Appwrite Sites public URL (for CORS), e.g. `https://<site>.appwrite.network`
+3. Railway MySQL awake — see [RAILWAY-MYSQL.md](RAILWAY-MYSQL.md) (`redeploy` if sleeping)
+4. Appwrite Site origin for CORS: **`https://e-bank.appwrite.network`** (no trailing slash)
 
 Repo prep already in this tree:
 
@@ -90,7 +93,7 @@ create_web_service
     - JWT_SECRET = <long random string, 32+ chars>
     - SPRING_JPA_HIBERNATE_DDL_AUTO = update
     - SPRING_JPA_SHOW_SQL = false
-    - APP_CORS_ORIGINS = https://YOUR-APPWRITE-SITE.appwrite.network
+    - APP_CORS_ORIGINS = https://e-bank.appwrite.network
 ```
 
 Then:
@@ -146,7 +149,7 @@ Later edits: push YAML → `plan_blueprint` → review → `approve_blueprint`.
 | `SPRING_DATASOURCE_USERNAME` | DB user |
 | `SPRING_DATASOURCE_PASSWORD` | DB password |
 | `JWT_SECRET` | HS512 signing key (strong random) |
-| `APP_CORS_ORIGINS` | Appwrite Sites URL (comma-separated if several) |
+| `APP_CORS_ORIGINS` | `https://e-bank.appwrite.network` (comma-separated if several origins) |
 | `SPRING_JPA_HIBERNATE_DDL_AUTO` | `update` for first boot; tighten later |
 
 Binding: `server.address=0.0.0.0` and `server.port=${PORT:8085}` are already set.
@@ -157,15 +160,19 @@ Free web services **spin down after ~15 minutes** idle; first request after slee
 
 ## 5. Wire the Appwrite Site
 
-After deploy, copy the public URL (e.g. `https://e-bank-backend-xxxx.onrender.com`).
+| Appwrite | Value |
+| -------- | ----- |
+| Project | **E-bank** (`6b05ef94002bb701cc77`), region `fra`, endpoint `https://fra.cloud.appwrite.io/v1` |
+| Site | **E-Bank** (`6b05f3b7002fce400a91`), public URL **`https://e-bank.appwrite.network`** |
+| Build | `./E-Bank-Frontend`, `pnpm run build`, output `./dist/digital-banking-web/browser` |
 
-Update `E-Bank-Frontend/src/environments/environment.prod.ts`:
+Production API URL (already in `environment.prod.ts`):
 
 ```ts
-backendHost: 'https://e-bank-backend-xxxx.onrender.com',
+backendHost: 'https://e-bank-backend-psvn.onrender.com',
 ```
 
-Redeploy the Appwrite Site. Confirm `APP_CORS_ORIGINS` matches that Site origin exactly (scheme + host, no trailing slash).
+Set Render **`APP_CORS_ORIGINS`** to **`https://e-bank.appwrite.network`** (exact origin, no trailing slash). Update via Dashboard or Render MCP `update_environment_variables` on `srv-dc2v98lg1s2s73ba78ng` with `workspaceId=tea-d4i98igdl3ps73a7actg`.
 
 ---
 
