@@ -2,6 +2,8 @@
 
 Digital banking admin application for managing **customers**, **saving and current accounts**, **debit / credit / transfer** operations, **transaction history**, and a metrics **dashboard** (Chart.js). The repository contains two sibling applications—not a unified package workspace—plus deployment configuration for the API.
 
+**Changelog:** [CHANGELOG.md](CHANGELOG.md) — update **`[Unreleased]`** with every change (see `.cursor/rules/changelog.mdc`).
+
 ## Repository layout
 
 ```text
