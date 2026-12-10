@@ -307,3 +307,7 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
+# Cursor
+.cursorignore
+.cursorindexingignore
+.cursor/

@@ -8,6 +8,7 @@ Digital banking admin application for managing **customers**, **saving and curre
 E-Bank/
 ├── E-bank-Backend/     # Spring Boot REST API
 ├── E-Bank-Frontend/    # Angular SPA (package name: digital-banking-web)
+├── appwrite-functions/ # Appwrite Functions (AI assistant proxy)
 ├── docs/               # Deployment notes (Render, Railway, Appwrite)
 ├── render.yaml         # Render Blueprint (API only)
 └── README.md
@@ -62,13 +63,15 @@ In production, the Angular build is hosted on **Appwrite Sites**; the API runs o
 - Saving and current accounts; debit, credit, transfer
 - Paged and full operation history
 - Dashboard metrics: `GET /dashboard/dataV1`, `GET /dashboard/dataV2`
+- AI assistant: `GET /assistant/config` (provider/model catalog), `GET /assistant/context` (read-only ChatBot snapshot)
 - Public `GET /health` (health checks); `POST /auth/login` (JWT)
 - Demo data via `DataInitializer` — seeded users use password pattern **`{username}123`** (demo only; change for real deployments)
 
 ### Frontend (`E-Bank-Frontend`)
 
 - Login and JWT session (localStorage `jwt-token`)
-- Admin area (requires **ADMIN** role): dashboard, customers, accounts, new customer, per-customer accounts, transactions
+- Admin area (requires **ADMIN** role): dashboard, customers, accounts, new customer, per-customer accounts, transactions, **ChatBot** (`/admin/chatbot`)
+- AI assistant: picks provider/model (saved in browser); context from API; LLM via Appwrite `ebank-assistant` — [docs/APPWRITE-ASSISTANT.md](docs/APPWRITE-ASSISTANT.md)
 - Non-admin authenticated route: `/home` (dashboard)
 - Route guards: `AuthenticationGuard`, `AuthorizationGuard` — see `src/app/app.routes.ts`
 
@@ -79,6 +82,8 @@ In production, the Angular build is hosted on **Appwrite Sites**; the API runs o
 - **Node.js ≥ 22.22.3** and **pnpm** (in `E-Bank-Frontend`)
 
 ## Local development
+
+**Step-by-step (Node version, IntelliJ + iTerm, test checklist):** [docs/DEV-LOCAL.md](docs/DEV-LOCAL.md)
 
 | App | Commands | URL |
 | --- | -------- | --- |
@@ -102,6 +107,7 @@ Set these locally or in the Render dashboard—do not commit secrets:
 | `SPRING_DATASOURCE_PASSWORD` | Database password (`MYSQLPASSWORD` on Railway) |
 | `JWT_SECRET` | HS256 signing secret (long random string) |
 | `APP_CORS_ORIGINS` | `https://e-bank.appwrite.network` in production |
+| `ASSISTANT_PROVIDERS_ENABLED` | Comma list exposed in ChatBot UI, e.g. `openai,xai` |
 | `SPRING_JPA_HIBERNATE_DDL_AUTO` | e.g. `update` for dev/first boot |
 | `SPRING_JPA_SHOW_SQL` | `true` / `false` |
 | `PORT` | Injected on Render; defaults to **8085** locally |
@@ -152,6 +158,8 @@ Unless noted, endpoints require `Authorization: Bearer <JWT>`.
 | POST | `/accounts/current`, `/accounts/saving` | Open account |
 | DELETE | `/accounts/{accountId}` | |
 | GET | `/dashboard/dataV1`, `/dashboard/dataV2` | Dashboard charts |
+| GET | `/assistant/config` | Enabled AI providers and models for ChatBot (JWT) |
+| GET | `/assistant/context` | Read-only snapshot for AI ChatBot (JWT) |
 
 Interactive OpenAPI: run the API and open `/swagger-ui/index.html`.
 

@@ -10,8 +10,12 @@ function packageRoot(specifier) {
 const ts7Root = packageRoot('typescript');
 const tsNgRoot = packageRoot('typescript-ng');
 const classicLib = path.join(ts7Root, 'classic-lib');
+const ngLib = path.join(tsNgRoot, 'lib');
 
-fs.cpSync(path.join(tsNgRoot, 'lib'), classicLib, { recursive: true });
+if (fs.existsSync(classicLib)) {
+  fs.rmSync(classicLib, { recursive: true, force: true });
+}
+fs.cpSync(ngLib, classicLib, { recursive: true, force: true });
 
 const shimCjs = `module.exports = require('./classic-lib/typescript.js');\n`;
 const shimMjs = `export * from './classic-lib/typescript.js';\nexport { default } from './classic-lib/typescript.js';\n`;

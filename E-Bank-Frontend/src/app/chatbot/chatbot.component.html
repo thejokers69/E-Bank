@@ -1,0 +1,139 @@
+<div class="page-container eb-admin-page chatbot-page">
+  <div class="chatbot-header">
+    <div class="title-section">
+      <div class="icon-box">
+        <i class="bi bi-robot"></i>
+      </div>
+      <div>
+        <h2>AI Assistant</h2>
+        <p class="text-muted mb-0 chatbot-subtitle">
+          Ask how to use E-Bank. Answers use read-only dashboard context — confirm in Accounts or Transactions before
+          acting.
+        </p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="clearThread()"
+      [disabled]="!messages.length">
+      Clear chat
+    </button>
+  </div>
+
+  <div class="eb-surface-card context-panel" *ngIf="!contextLoading && context">
+    <button type="button" class="context-toggle" (click)="contextExpanded = !contextExpanded"
+      [attr.aria-expanded]="contextExpanded">
+      <i class="bi" [ngClass]="contextExpanded ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+      <span>Context loaded at {{ context.generatedAt | date : 'short' }}</span>
+    </button>
+    <div class="context-body" *ngIf="contextExpanded">
+      <div class="row g-3">
+        <div class="col-md-3 col-6">
+          <div class="context-stat">
+            <span class="label">Customers</span>
+            <strong>{{ context.totalCustomers }}</strong>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="context-stat">
+            <span class="label">Accounts</span>
+            <strong>{{ context.totalAccounts }}</strong>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="context-stat">
+            <span class="label">Total balance</span>
+            <strong>{{ context.totalBalanceSum | numberFormat }}</strong>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="context-stat">
+            <span class="label">Monthly volume</span>
+            <strong>{{ context.monthlyTransactionSum | numberFormat }}</strong>
+          </div>
+        </div>
+      </div>
+      <div class="context-accounts" *ngIf="context.latestAccounts?.length">
+        <h6>Latest accounts (sample)</h6>
+        <ul class="list-unstyled mb-0">
+          <li *ngFor="let a of context.latestAccounts">
+            <code>{{ a.id }}</code> — {{ a.type }} — {{ a.balance | numberFormat }} ({{ a.status }})
+            <span *ngIf="a.customerName"> · {{ a.customerName }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-warning context-disclaimer" role="note">
+    Assistant replies may be wrong. Use Accounts, Customers, and Transactions as the source of truth.
+  </div>
+
+  <div class="loading-state" *ngIf="contextLoading">
+    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    Loading bank context…
+  </div>
+  <div class="alert alert-danger" *ngIf="contextError">{{ contextError }}</div>
+
+  <div class="loading-state" *ngIf="configLoading">
+    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    Loading model options…
+  </div>
+  <div class="alert alert-danger" *ngIf="configError">{{ configError }}</div>
+
+  <div class="eb-surface-card chat-panel">
+    <div class="messages">
+      <div class="message-empty" *ngIf="!messages.length && !chatLoading">
+        <i class="bi bi-chat-dots"></i>
+        <p>Try: “How do I transfer between two accounts?” or “What do the dashboard totals mean?”</p>
+      </div>
+      <div *ngFor="let m of messages" class="message" [class.message-user]="m.role === 'user'"
+        [class.message-assistant]="m.role === 'assistant'">
+        <div class="message-meta">{{ m.role === 'user' ? 'You' : 'Assistant' }}</div>
+        <div class="message-bubble">{{ m.content }}</div>
+      </div>
+      <div class="message message-assistant" *ngIf="chatLoading">
+        <div class="message-meta">Assistant</div>
+        <div class="message-bubble typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-danger mb-2" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <div class="model-row" *ngIf="config && !configLoading">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4 col-sm-6">
+          <label class="form-label small mb-1" for="assistant-provider">Provider</label>
+          <select id="assistant-provider" class="form-select form-select-sm" [ngModel]="preferences.providerId()"
+            (ngModelChange)="onProviderChange($event)" [disabled]="chatLoading">
+            <option *ngFor="let p of config.providers" [value]="p.id">{{ p.name }}</option>
+          </select>
+        </div>
+        <div class="col-md-5 col-sm-6">
+          <label class="form-label small mb-1" for="assistant-model">Model</label>
+          <select id="assistant-model" class="form-select form-select-sm" [ngModel]="preferences.modelId()"
+            (ngModelChange)="onModelChange($event)" [disabled]="chatLoading">
+            <option *ngFor="let m of modelsForSelectedProvider" [value]="m.id">{{ m.label }}</option>
+          </select>
+        </div>
+        <div class="col-md-3 col-12 model-meta">
+          <a *ngIf="selectedModelMeta?.docsUrl" class="small" [href]="selectedModelMeta!.docsUrl" target="_blank"
+            rel="noopener noreferrer">
+            Model docs
+          </a>
+          <p class="small text-muted mb-0 preference-hint">Preference saved on this device.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <textarea class="form-control" rows="3" [(ngModel)]="draft" (keydown)="onKeydown($event)"
+        placeholder="Ask about customers, accounts, transfers, or transactions…"
+        [disabled]="chatLoading || contextLoading || configLoading"></textarea>
+      <button type="button" class="btn btn-primary send-btn" (click)="send()"
+        [disabled]="chatLoading || contextLoading || configLoading || !draft.trim()">
+        <i class="bi bi-send me-1"></i> Send
+      </button>
+    </div>
+  </div>
+</div>
