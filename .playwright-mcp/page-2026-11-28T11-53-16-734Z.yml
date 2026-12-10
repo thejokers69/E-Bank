@@ -1,0 +1,25 @@
+- generic [ref=e4]:
+  - group "Color theme" [ref=e7]:
+    - button "Light" [ref=e8] [cursor=pointer]:
+      - generic [aria-hidden] [ref=e9]: 
+    - button "Dark" [ref=e11] [cursor=pointer]:
+      - generic [aria-hidden] [ref=e12]: 
+    - button "System" [pressed] [ref=e14] [cursor=pointer]:
+      - generic [aria-hidden] [ref=e15]: 
+  - generic [ref=e17]:
+    - img "banking illustration" [ref=e19]
+    - generic [ref=e20]:
+      - heading "Welcome Back!" [level=1] [ref=e21]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]: Email or username
+          - textbox "mohamed or mohamed@example.com" [ref=e25]: mohamed
+        - generic [ref=e26]:
+          - generic [ref=e27]: Password
+          - textbox "username + 123" [ref=e28]: mohamed123
+        - paragraph [ref=e29]:
+          - text: "Demo:"
+          - code [ref=e30]: mohamed
+          - text: /
+          - code [ref=e31]: mohamed123
+        - button "Logging in..." [disabled] [ref=e33]
