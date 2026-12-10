@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-10",
+  "providers": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "docsUrl": "https://platform.openai.com/docs/models",
+      "defaultModel": "gpt-4o-mini",
+      "models": [
+        {
+          "id": "gpt-4o-mini",
+          "label": "GPT-4o mini",
+          "docsUrl": "https://platform.openai.com/docs/models/gpt-4o-mini"
+        },
+        {
+          "id": "gpt-4o",
+          "label": "GPT-4o",
+          "docsUrl": "https://platform.openai.com/docs/models/gpt-4o"
+        },
+        {
+          "id": "gpt-4.1",
+          "label": "GPT-4.1",
+          "docsUrl": "https://platform.openai.com/docs/models/gpt-4.1"
+        },
+        {
+          "id": "gpt-4.1-mini",
+          "label": "GPT-4.1 mini",
+          "docsUrl": "https://platform.openai.com/docs/models/gpt-4.1-mini"
+        },
+        {
+          "id": "gpt-4.1-nano",
+          "label": "GPT-4.1 nano",
+          "docsUrl": "https://platform.openai.com/docs/models/gpt-4.1-nano"
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "name": "xAI (Grok)",
+      "docsUrl": "https://docs.x.ai/developers/models",
+      "defaultModel": "grok-4-1-fast-non-reasoning",
+      "models": [
+        {
+          "id": "grok-4-1-fast-non-reasoning",
+          "label": "Grok 4.1 Fast (non-reasoning)",
+          "docsUrl": "https://docs.x.ai/developers/models"
+        },
+        {
+          "id": "grok-4-1-fast-reasoning",
+          "label": "Grok 4.1 Fast (reasoning)",
+          "docsUrl": "https://docs.x.ai/developers/models"
+        },
+        {
+          "id": "grok-4-fast-non-reasoning",
+          "label": "Grok 4 Fast (non-reasoning)",
+          "docsUrl": "https://docs.x.ai/developers/models"
+        },
+        {
+          "id": "grok-4-fast-reasoning",
+          "label": "Grok 4 Fast (reasoning)",
+          "docsUrl": "https://docs.x.ai/developers/models"
+        },
+        {
+          "id": "grok-4",
+          "label": "Grok 4",
+          "docsUrl": "https://docs.x.ai/developers/models"
+        },
+        {
+          "id": "grok-3",
+          "label": "Grok 3",
+          "docsUrl": "https://docs.x.ai/developers/models"
+        },
+        {
+          "id": "grok-3-mini",
+          "label": "Grok 3 Mini",
+          "docsUrl": "https://docs.x.ai/developers/models"
+        }
+      ]
+    }
+  ]
+}
