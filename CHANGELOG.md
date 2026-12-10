@@ -11,6 +11,7 @@ Write new entries under **[Unreleased]** as work lands. When you cut a release, 
 ### Added
 
 - Project **`CHANGELOG.md`** (Keep a Changelog format) and Cursor rule **`.cursor/rules/changelog.mdc`** requiring updates on every repo change.
+- **`docs/PORTFOLIO-HANDOFF.md`**: agent handoff to update `my-portfolio` projects page (E-Bank vs legacy chatbot card).
 
 ### Changed
 
