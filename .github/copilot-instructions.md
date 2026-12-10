@@ -2,8 +2,9 @@
 
 ## Big Picture
 
+- **Production topology:** Appwrite Sites UI (`https://e-bank.appwrite.network`) → Render API (`https://e-bank-backend-psvn.onrender.com`) → Railway MySQL (`docs/RAILWAY-MYSQL.md`). Render `APP_CORS_ORIGINS` must match the Appwrite Site origin.
 - Backend: Spring Boot REST API on port 8085; MySQL persistence; JWT resource server; Swagger UI via springdoc. See [E-bank-Backend/pom.xml](E-bank-Backend/pom.xml) and [E-bank-Backend/src/main/resources/application.properties](E-bank-Backend/src/main/resources/application.properties).
-- Frontend: Angular 21 app served at 4200. Services call the backend via `environment.backendHost`. See [E-Bank-Frontend/src/environments/environment.ts](E-Bank-Frontend/src/environments/environment.ts).
+- Frontend: Angular **22** app served at 4200 locally; Appwrite Site builds `dist/digital-banking-web/browser`. Services call the backend via `environment.backendHost`. See [E-Bank-Frontend/src/environments/environment.ts](E-Bank-Frontend/src/environments/environment.ts) and [environment.prod.ts](E-Bank-Frontend/src/environments/environment.prod.ts).
 - Feature areas: customers, accounts/operations, dashboard. Services under [E-Bank-Frontend/src/app/services](E-Bank-Frontend/src/app/services).
 
 ## Local Development
@@ -28,7 +29,7 @@
 
 ## Frontend Conventions
 
-- Use `environment.backendHost` for all HTTP URLs. Ensure `environment.prod.ts` defines it for production builds (currently missing; add `backendHost` when preparing prod).
+- Use `environment.backendHost` for all HTTP URLs. Production `environment.prod.ts` uses `https://e-bank-backend-psvn.onrender.com`.
 - Keep domain types under [src/app/model](E-Bank-Frontend/src/app/model). Example: `AccountDetails`, `Transaction`, `Customer`.
 - Apply guards via route `data: { role: 'ADMIN' }` when admin‑only. Redirects: `/login` and `/admin/notAuthorized` are the canonical paths.
 - UI dependencies: Bootstrap 5, Bootstrap Icons, Chart.js, ngx‑pagination, FileSaver, xlsx, jsPDF. Styles/scripts configured in [angular.json](E-Bank-Frontend/angular.json).
