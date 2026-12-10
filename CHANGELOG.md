@@ -11,11 +11,12 @@ Write new entries under **[Unreleased]** as work lands. When you cut a release, 
 ### Added
 
 - Project **`CHANGELOG.md`** (Keep a Changelog format) and Cursor rule **`.cursor/rules/changelog.mdc`** requiring updates on every repo change.
-- **`docs/PORTFOLIO-HANDOFF.md`**: agent handoff to update `my-portfolio` projects page (E-Bank vs legacy chatbot card).
+- **`docs/PORTFOLIO-HANDOFF.md`**: agent handoff for `my-portfolio` (E-Bank vs legacy chatbot card), browser/MCP **light-mode** screenshot workflow, and portfolio agent prompt.
 
 ### Changed
 
 - **README.md**: link to the changelog and the changelog rule.
+- **`docs/PORTFOLIO-HANDOFF.md`**: upload light-mode screenshots to Appwrite Storage bucket **`e-bank`** (`6b0607c1000a0538d946`).
 
 ## [2026-12-10]
 
