@@ -10,7 +10,7 @@ Quick reference for running **E-Bank** on your Mac: backend in IntelliJ, fronten
 | Spring Boot API | IntelliJ or terminal | <http://localhost:8085> |
 | Angular SPA | iTerm: `pnpm start` | <http://localhost:4200> |
 
-The frontend calls `http://localhost:8085` from [`environment.ts`](../E-Bank-Frontend/src/environments/environment.ts). ChatBot additionally calls Appwrite function `ebank-assistant` (see [APPWRITE-ASSISTANT.md](APPWRITE-ASSISTANT.md)).
+The frontend calls `http://localhost:8085` from [`environment.ts`](../E-Bank-Frontend/src/environments/environment.ts). ChatBot additionally calls Appwrite function `ebank-assistant` (see [APPWRITE-ASSISTANT.md](APPWRITE-ASSISTANT.md)). To wire **GitHub → Appwrite Sites + Functions** (and Render for the API), see [APPWRITE-GITHUB.md](APPWRITE-GITHUB.md).
 
 ---
 

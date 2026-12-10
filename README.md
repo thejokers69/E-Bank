@@ -127,7 +127,7 @@ Production builds replace `environment.ts` via Angular `fileReplacements` in `an
 
 | Piece | Where |
 | ----- | ----- |
-| Angular SPA | [Appwrite Site E-Bank](https://e-bank.appwrite.network) — output `dist/digital-banking-web/browser` |
+| Angular SPA | [Appwrite Site E-Bank](https://e-bank.appwrite.network) — output `dist/digital-banking-web/browser`; GitHub → Appwrite: [docs/APPWRITE-GITHUB.md](docs/APPWRITE-GITHUB.md) |
 | Spring Boot API | [Render](https://e-bank-backend-psvn.onrender.com) — Dockerfile, set health path `/health` in Dashboard if empty |
 | MySQL | [Railway](docs/RAILWAY-MYSQL.md) — project **courteous-rejoicing** |
 
